@@ -1,0 +1,7 @@
+id=battery_temp_mask
+name=温度伪装
+version=v5.22
+versionCode=622
+author=MeUz
+description=⏸️ 已停止
+updateJson=https://raw.githubusercontent.com/hdusgns/battery-temp-mask/main/update.json

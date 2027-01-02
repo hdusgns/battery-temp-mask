@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0f0f">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f0f3f0">
+<title>温度伪装</title>
+<link rel="stylesheet" href="style.css?v=89">
+</head>
+<body data-layout="bar">
+<div class="app" data-on="0">
+  <header class="top">
+    <h1>温度伪装</h1>
+    <div class="top-right">
+      <div class="right">
+        <div class="status"><span class="dot"></span><span id="statusText">已停止</span></div>
+        <button id="toggle" class="switch" role="switch" aria-checked="false" data-kind="switch" aria-label="启用伪装" type="button"></button>
+      </div>
+      <a class="gh" id="githubLink" href="https://github.com/hdusgns/battery-temp-mask" target="_blank" rel="noopener noreferrer" aria-label="打开 GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </div>
+  </header>
+
+  
+  <nav class="tabs" role="tablist">
+    <button class="tab is-active" data-tab="temp" role="tab" aria-selected="true" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg><span>温度</span></button>
+    <button class="tab" data-tab="fan" role="tab" aria-selected="false" type="button"><svg class="ic" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M424-80q-51 0-77.5-30.5T320-180q0-26 11.5-50.5T367-271q22-14 35.5-36t18.5-47l-12-6q-6-3-11-7l-92 33q-17 6-33 10t-33 4q-63 0-111.5-55T80-536q0-51 30.5-77.5T179-640q26 0 51 11.5t41 35.5q14 22 36 35.5t47 18.5l6-12q3-6 7-11l-33-92q-6-17-10-33t-4-32q0-64 55-112.5T536-880q51 0 77.5 30.5T640-781q0 26-11.5 51T593-689q-22 14-35.5 36T539-606l12 6q6 3 11 7l92-34q17-6 32.5-9.5T719-640q81 0 121 67t40 149q0 51-32 77.5T777-320q-25 0-48.5-11.5T689-367q-14-22-36-35.5T606-421l-6 12q-3 6-7 11l33 92q6 16 10 30.5t4 30.5q0 65-55 115T424-80Zm56-340q25 0 42.5-17.5T540-480q0-25-17.5-42.5T480-540q-25 0-42.5 17.5T420-480q0 25 17.5 42.5T480-420Z"/></svg><span>风扇</span></button>
+  </nav>
+
+  <main class="content">
+    <section class="page is-active" data-page="temp">
+            <div class="dial">
+        <div class="readout"><span id="value">30.0</span><span class="unit">°C</span></div>
+        <div class="field-row">
+          <span class="field-label">目标温度</span>
+          <label class="temp-field"><input id="tempInput" type="number" inputmode="numeric" min="15" max="45" step="1" value="30" aria-label="目标温度"><span>°C</span></label>
+        </div>
+        <input class="slider" id="slider" type="range" min="15" max="45" step="1" value="30" aria-label="伪装温度">
+        <div class="scale"><span>15</span><span>45</span></div>
+      </div>
+      <div class="cats">
+        <div class="sec">伪装范围</div>
+        <div class="chips" id="cats">
+          <button class="chip" data-cat="cpu" type="button" aria-pressed="true">CPU</button>
+          <button class="chip" data-cat="gpu" type="button" aria-pressed="true">GPU</button>
+          <button class="chip" data-cat="battery" type="button" aria-pressed="true">电池</button>
+          <button class="chip" data-cat="shell" type="button" aria-pressed="false">机壳</button>
+          <button class="chip" data-cat="other" type="button" aria-pressed="false">深度</button>
+        </div>
+      </div>
+      <div class="real-block">
+        <div class="sec-row"><span class="sec">真实温度</span><span class="node-count">覆盖节点 <b id="nodes">--</b></span></div>
+        <div class="real-grid">
+          <div class="real"><span>CPU</span><b id="realCpu">--</b></div>
+          <div class="real"><span>GPU</span><b id="realGpu">--</b></div>
+          <div class="real"><span>充电</span><b id="realChg">--</b></div>
+          <div class="real"><span>电池</span><b id="realBatt">--</b></div>
+          <div class="real"><span>机壳</span><b id="realShell">--</b></div>
+          <div class="real"><span>主板</span><b id="realBoard">--</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" data-page="fan">
+      <div class="fan-card">
+      <div class="fan-top">
+        <div class="fan-ring" aria-hidden="true"><svg class="ring-svg" viewBox="0 0 190 190"><circle cx="95" cy="95" r="72" fill="none" stroke="var(--track)" stroke-width="11"/><circle id="fanArc" cx="95" cy="95" r="72" fill="none" stroke="var(--accent)" stroke-width="11" stroke-linecap="round" transform="rotate(-90 95 95)" stroke-dasharray="452.4 452.4" stroke-dashoffset="452.4"/></svg><svg class="fan-ic" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M424-80q-51 0-77.5-30.5T320-180q0-26 11.5-50.5T367-271q22-14 35.5-36t18.5-47l-12-6q-6-3-11-7l-92 33q-17 6-33 10t-33 4q-63 0-111.5-55T80-536q0-51 30.5-77.5T179-640q26 0 51 11.5t41 35.5q14 22 36 35.5t47 18.5l6-12q3-6 7-11l-33-92q-6-17-10-33t-4-32q0-64 55-112.5T536-880q51 0 77.5 30.5T640-781q0 26-11.5 51T593-689q-22 14-35.5 36T539-606l12 6q6 3 11 7l92-34q17-6 32.5-9.5T719-640q81 0 121 67t40 149q0 51-32 77.5T777-320q-25 0-48.5-11.5T689-367q-14-22-36-35.5T606-421l-6 12q-3 6-7 11l33 92q6 16 10 30.5t4 30.5q0 65-55 115T424-80Zm56-340q25 0 42.5-17.5T540-480q0-25-17.5-42.5T480-540q-25 0-42.5 17.5T420-480q0 25 17.5 42.5T480-420Z"/></svg></div>
+        <div class="fan-title"><h2>风扇控制</h2><span class="pill" id="fanPill">已停止</span></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><span>占空比</span><div class="stat-n"><b id="fanDuty">--</b><em>%</em></div></div>
+        <div class="stat"><span>转速</span><div class="stat-n"><b id="fanRpm">--</b><em>rpm</em></div></div>
+      </div>
+      <div class="fan-switch-row"><span>模块控制风扇</span><button id="fanSwitch" class="switch" role="switch" aria-checked="false" aria-label="模块控制风扇" type="button"></button></div>
+      <div class="fan-mode">
+        <div class="mode-head"><span>模式</span><span class="mode-val" id="fanModeVal">智能档</span></div>
+        <div class="rail" id="fanRail" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-label="风扇模式" style="--pos:0.60">
+          <div class="rail-fill"></div>
+          <span class="rail-dot d1"></span>
+          <span class="rail-dot d2"></span>
+          <div class="rail-knob"></div>
+        </div>
+        <div class="mode-ticks">
+          <span class="mode-tick" data-kind="silent">静音</span>
+          <span class="mode-tick" data-kind="smart">智能</span>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script type="module" src="./app.js?v=90"></script>
+</body>
+</html>
